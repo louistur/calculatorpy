@@ -1,0 +1,6 @@
+from batch_calculator import process_calculation
+import pytest
+
+def test_process_calculation():
+        assert process_calculation("add", "2", "3") == ("OK", 5, "")
+
