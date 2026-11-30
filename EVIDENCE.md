@@ -31,6 +31,7 @@ missing feature is acceptable; retain the test in the final suite.
 - Before/fix commits: [hashes]
 - Failing/passing local runs: [commands, outcomes and saved log paths]
 - Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+https://github.com/louistur/calculatorpy/actions/runs/46408425230
 - CI diagnosis: [event, runner, job, failed step and useful log message]
 - Cause and implementation fix: [explain what changed and why]
 
