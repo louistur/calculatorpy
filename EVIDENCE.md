@@ -26,14 +26,29 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-https://github.com/louistur/calculatorpy/actions/runs/46408425230
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: [R1, test_batch_calculator.py]
+- Expected result and actual failure: [The changed files were failing to commit to the Github repository as they were failing the tests I had written, which caused the ci.yml workflow file to stop the files from entering the repository. The expected result was that the add operator in the batch_calculator.py file would return the correct answer of 5 when given the values 2 and 3, however, on testing, the program returned a NotImplementedError, which meant that I had not implemented the function for this operator yet.]
+- Before/fix commits: [
+before: 1d385a5eb498f018e7cf3575d7f7c336ea8a2f4f
+fix: fcef0b2b8542f6e62f430afff20d00c8c314b322
+]
+- Failing/passing local runs: [
+python3 -m pytest -v,
+NotImplementedError: Complete process_calculation for the coursework,
+evidence/local-before.txt
+]
+- Failing/passing CI runs: [
+https://github.com/louistur/calculatorpy/actions/runs/46408425230, 
+1d385a5eb498f018e7cf3575d7f7c336ea8a2f4f, 
+evidence/ci-before.txt, evidence/ci-before.png
+]
+- CI diagnosis: [
+event: Run the tests
+runner: ubuntu-latest
+job: tests
+useful log message: FAILED test_batch_calculator.py::test_process_calculation - NotImplementedError:
+]
+- Cause and implementation fix: [I added the add function to batch_calculator.py that was required by test_batch_calculator.py, and made sure that the syntax was the same as the test cases so that it would be accepted. I then committed these new changes to Github and found that the commit worked as the tests went through.]
 
 ## 3. Repeatable checks and local hook
 
