@@ -25,4 +25,4 @@ jobs:
       - name: Check podman version
         run: podman --version
       - name: Build the docker image
-        run: podman build .. -t calculator:1.0
+        run: podman build . -t calculator:1.0
