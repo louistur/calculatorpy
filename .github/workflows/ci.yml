@@ -22,3 +22,7 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: python -m pytest -v
+      - name: Check podman version
+        run: podman --version
+      - name: Build the docker image
+        run: podman build .. -t calculator:1.0
