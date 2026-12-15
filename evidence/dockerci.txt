@@ -1,0 +1,36 @@
+Run podman --version
+  
+podman version 5.7.0
+3s
+Run podman build . -t calculator:1.0
+  
+STEP 1/10: FROM docker.io/library/python:3.11-slim
+Trying to pull docker.io/library/python:3.11-slim...
+Getting image source signatures
+Copying blob sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea
+Copying blob sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4
+Copying blob sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808
+Copying blob sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+Copying config sha256:9d7e0f964ba1348eed5805424131844dd261277ec623f70cf9adbebcf3e08cac
+Writing manifest to image destination
+STEP 2/10: WORKDIR /app
+--> a08742184ce3
+STEP 3/10: COPY calculator.py .
+--> fe8330d393eb
+STEP 4/10: COPY batch_calculator.py .
+--> 0e40ba166018
+STEP 5/10: COPY batch_runner.py .
+--> c95564fc8a32
+STEP 6/10: COPY mixed-results.csv .
+--> 622855e20487
+STEP 7/10: COPY results.csv .
+--> 81eefb0c456d
+STEP 8/10: COPY testexam.csv .
+--> abcec5566774
+STEP 9/10: COPY testoutput.txt .
+--> e80bd3880a11
+STEP 10/10: CMD ["python3", "batch_runner.py testexam.csv testoutput.txt"]
+COMMIT calculator:1.0
+--> 70365e853b1c
+Successfully tagged localhost/calculator:1.0
+70365e853b1c069e38d01d4be37d55790ffadba861b9fcf4b009e8aac4637070

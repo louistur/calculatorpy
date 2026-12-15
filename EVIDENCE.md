@@ -64,21 +64,25 @@ The hook may use the same failure case as section 2 or another case. A blocked 
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: \[hash, URL and saved file in evidence/\]
+- Checked-out source commit and CI run: \[hash: evidence/dockercicommit.txt
 
-- Test gate, image build and smoke-test outcomes: \[steps and results\]
+- URL: [https://github.com/louistur/calculatorpy/actions/runs/48296784928/job/148278210179](https://github.com/louistur/calculatorpy/actions/runs/48296784928/job/148278210179)
 
-- Smoke fixture and expected-output check: \[paths and what is asserted\]
+- saved file in evidence: evidence/dockerci.txt\]
 
-- Failure handling: \[why failed tests stop the build and wrong output fails CI\]
+- Test gate, image build and smoke-test outcomes: \[The smoke test will be run when the CI occurs, and will run a small batch of questions and answers to ensure that the calculation logic is working correctly. The image is automatically built from the check.sh file as specified and then ran into this smoke test, which checks for any wrong logic.\]
+
+- Smoke fixture and expected-output check: \[/test\_smoke\_check.py, should output successful test when the check.sh file is run\]
+
+- Failure handling: \[failed tests stop the build process because of the ci file, which would automatically stop the test if the build doesn’t return a passing value.\]
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: \[commit\]
+- Checkout tested during development: \[cw-v1.0\]
 
-- Documented setup and commands tried: \[README reference\]
+- Documented setup and commands tried: \[README.md\]
 
-- Outcome and any limitations: \[your results\]
+- Outcome and any limitations: \[The output container sometimes errors out when attempting to run.\]
 
 The final fresh checkout must test the declared release commit. Record its outcome in `SUBMISSION.txt` after the documentation is committed, CI passes and the final commit is tagged. Do not create another commit just to insert that commit's own hash or CI-run URL into this file.
 
